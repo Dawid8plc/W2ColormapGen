@@ -21,7 +21,7 @@ The latest version can always be downloaded from [here](https://github.com/Dawid
 + Worm and mine spawn position customization (randomizable and draggable)
 + Indestructible border
 + Invisible terrain
-+ Any map size as long as its divisible by 8, and you have a game mod to support them (vanilla Worms 2 only supports 1920x696)
++ Supports any map size divisible by 8 but you need to have a game mod to support them (vanilla Worms 2 only supports 1920x696)
 + Hiding clouds (requires [Worms 2 Plus patch](https://github.com/Carlmundo/W2-Plus))
 + Supports Dual Layer map creation (maps can have a background image layer that isn't collidable)
 

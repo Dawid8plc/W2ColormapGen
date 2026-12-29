@@ -43,7 +43,7 @@ namespace W2ColormapGen
             return true;
         }
 
-        public static void CreateLandDat(Bitmap CollisionBmp, Bitmap VisualBmp, string path, int paletteSize, List<Point> spawnPoints, bool indestructibleBorder, string WaterDir, bool invisibleTerrain = false)
+        public static void CreateLandDat(Bitmap CollisionBmp, Bitmap VisualBmp, string path, int paletteSize, List<Point> spawnPoints, bool indestructibleBorder, string WaterDir, bool invisibleTerrain = false, bool noClouds = false)
         {
             //Create foreground img
             Img img = new Img();
@@ -89,11 +89,26 @@ namespace W2ColormapGen
 
             if (CollisionBmp == VisualBmp)
             {
-                img.Description = "\0";
+                if (noClouds)
+                {
+                    img.Description = "-NoClouds\0";
+                }
+                else
+                {
+                    img.Description = "\0";
+                }
             }
             else
             {
-                img.Description = "DualLayer\0";
+                if (noClouds)
+                {
+                    img.Description = "-NoClouds -DualLayer\0";
+
+                }
+                else
+                {
+                    img.Description = "DualLayer\0";
+                }
             }
             //Create foreground img
 

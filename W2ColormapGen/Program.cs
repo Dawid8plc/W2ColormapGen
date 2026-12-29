@@ -12,7 +12,7 @@ namespace W2ColormapGen
         public static string AppPath = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location);
         public static string GamePath;
 
-        public static string version = "1.0.0";
+        public static string version = "1.0.1";
         public static string versionQuote = "\"New Lands\"";
 
         /// <summary>

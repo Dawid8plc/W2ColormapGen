@@ -29,6 +29,8 @@ namespace W2ColormapGen
             this.map = map;
             this.parameters = parameters;
 
+            previewBox.Width = map.Width;
+            previewBox.Height = map.Height;
             previewBox.Image = map;
             overviewBox.Image = map;
 
@@ -40,6 +42,7 @@ namespace W2ColormapGen
             waterBox.SetValueWithoutNotify(parameters.Water);
 
             invisibleTerrainBox.Checked = parameters.InvisibleTerrain;
+            hideCloudsBox.Checked = parameters.NoClouds;
             seedBox.Text = parameters.customSeed;
             useSeedBox.Checked = parameters.useCustomSeed;
 
@@ -260,8 +263,8 @@ namespace W2ColormapGen
                 int newX = e.Location.X - dragOffset.X;
                 int newY = e.Location.Y - dragOffset.Y;
 
-                newX = Math.Clamp(newX, 0, 1920);
-                newY = Math.Clamp(newY, 0, 696);
+                newX = Math.Clamp(newX, 0, previewBox.Width);
+                newY = Math.Clamp(newY, 0, previewBox.Height);
 
                 parameters.ObjectLocations[idx] = new Point(newX, newY);
                 previewBox.Invalidate();
@@ -481,6 +484,21 @@ namespace W2ColormapGen
         }
 
         private void mgCountLbl_MouseLeave(object sender, EventArgs e)
+        {
+            SetText(string.Empty);
+        }
+
+        private void hideCloudsBox_CheckedChanged(object sender, EventArgs e)
+        {
+            parameters.NoClouds = hideCloudsBox.Checked;
+        }
+
+        private void hideCloudsBox_MouseEnter(object sender, EventArgs e)
+        {
+            SetText("Choose whether clouds should not be visible in-game (requires Worms 2 Plus patch).");
+        }
+
+        private void hideCloudsBox_MouseLeave(object sender, EventArgs e)
         {
             SetText(string.Empty);
         }

@@ -62,14 +62,14 @@
 		<BeautyUsePatch>True</BeautyUsePatch>
 		<BeautyLogLevel>Info</BeautyLogLevel>
 		<Company>$(Authors)</Company>
-		<Version>1.0.0</Version>
-		<FileVersion>1.0.0</FileVersion>
+		<Version>1.0.1</Version>
+		<FileVersion>1.0.1</FileVersion>
 		<Authors>Dawid8</Authors>
 		<PackageIcon>W2ColormapGen.png</PackageIcon>
 		<Description></Description>
-		<Copyright>Copyright ©  2025 Dawid8</Copyright>
+		<Copyright>Copyright ©  2026 Dawid8</Copyright>
 		<IsPublishable>True</IsPublishable>
-		<AssemblyVersion>1.0.0</AssemblyVersion>
+		<AssemblyVersion>1.0.1</AssemblyVersion>
 		<ApplicationIcon>Resources\W2ColormapGen.ico</ApplicationIcon>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	</PropertyGroup>

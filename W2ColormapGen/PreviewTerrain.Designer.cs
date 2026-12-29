@@ -35,7 +35,6 @@ namespace W2ColormapGen
             terrainSettingsGroup = new GroupBox();
             useSeedBox = new FrontendCheckBox();
             seedBox = new TextBox();
-            invisibleTerrainBox = new FrontendCheckBox();
             positionIdsBox = new FrontendCheckBox();
             styleBox = new FrontendComboBox();
             label1 = new Label();
@@ -43,29 +42,32 @@ namespace W2ColormapGen
             generateBtn = new FrontendButton();
             waterBox = new FrontendComboBox();
             label2 = new Label();
+            invisibleTerrainBox = new FrontendCheckBox();
             groupBox2 = new GroupBox();
             overviewBox = new MinimapPictureBox();
             backPanel = new Panel();
             previewBox = new PictureBox();
-            groupBox1 = new GroupBox();
+            layersBox = new GroupBox();
             mgCountLbl = new Label();
             bgCountLbl = new Label();
             fgCountLbl = new Label();
             showBackgroundBox = new FrontendCheckBox();
             showForegroundBox = new FrontendCheckBox();
+            advancedMapSettingsBox = new GroupBox();
+            hideCloudsBox = new FrontendCheckBox();
             terrainSettingsGroup.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)overviewBox).BeginInit();
             backPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)previewBox).BeginInit();
-            groupBox1.SuspendLayout();
+            layersBox.SuspendLayout();
+            advancedMapSettingsBox.SuspendLayout();
             SuspendLayout();
             // 
             // terrainSettingsGroup
             // 
             terrainSettingsGroup.Controls.Add(useSeedBox);
             terrainSettingsGroup.Controls.Add(seedBox);
-            terrainSettingsGroup.Controls.Add(invisibleTerrainBox);
             terrainSettingsGroup.Controls.Add(positionIdsBox);
             terrainSettingsGroup.Controls.Add(styleBox);
             terrainSettingsGroup.Controls.Add(label1);
@@ -105,24 +107,10 @@ namespace W2ColormapGen
             seedBox.MouseEnter += seedBox_MouseEnter;
             seedBox.MouseLeave += seedBox_MouseLeave;
             // 
-            // invisibleTerrainBox
-            // 
-            invisibleTerrainBox.AutoSize = true;
-            invisibleTerrainBox.Location = new Point(154, 66);
-            invisibleTerrainBox.Name = "invisibleTerrainBox";
-            invisibleTerrainBox.Size = new Size(149, 19);
-            invisibleTerrainBox.Sound = Managers.FrontendSounds.Impact;
-            invisibleTerrainBox.TabIndex = 10;
-            invisibleTerrainBox.Text = "Invisible terrain on save";
-            invisibleTerrainBox.UseVisualStyleBackColor = true;
-            invisibleTerrainBox.CheckedChanged += invisibleTerrainBox_CheckedChanged;
-            invisibleTerrainBox.MouseEnter += invisibleTerrainBox_MouseEnter;
-            invisibleTerrainBox.MouseLeave += invisibleTerrainBox_MouseLeave;
-            // 
             // positionIdsBox
             // 
             positionIdsBox.AutoSize = true;
-            positionIdsBox.Location = new Point(171, 91);
+            positionIdsBox.Location = new Point(172, 66);
             positionIdsBox.Name = "positionIdsBox";
             positionIdsBox.Size = new Size(120, 19);
             positionIdsBox.Sound = Managers.FrontendSounds.Impact;
@@ -204,10 +192,24 @@ namespace W2ColormapGen
             label2.TabIndex = 2;
             label2.Text = "Water style:";
             // 
+            // invisibleTerrainBox
+            // 
+            invisibleTerrainBox.AutoSize = true;
+            invisibleTerrainBox.Location = new Point(6, 22);
+            invisibleTerrainBox.Name = "invisibleTerrainBox";
+            invisibleTerrainBox.Size = new Size(149, 19);
+            invisibleTerrainBox.Sound = Managers.FrontendSounds.Impact;
+            invisibleTerrainBox.TabIndex = 10;
+            invisibleTerrainBox.Text = "Invisible terrain on save";
+            invisibleTerrainBox.UseVisualStyleBackColor = true;
+            invisibleTerrainBox.CheckedChanged += invisibleTerrainBox_CheckedChanged;
+            invisibleTerrainBox.MouseEnter += invisibleTerrainBox_MouseEnter;
+            invisibleTerrainBox.MouseLeave += invisibleTerrainBox_MouseLeave;
+            // 
             // groupBox2
             // 
             groupBox2.Controls.Add(overviewBox);
-            groupBox2.Location = new Point(504, 12);
+            groupBox2.Location = new Point(665, 12);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(312, 147);
             groupBox2.TabIndex = 10;
@@ -222,7 +224,7 @@ namespace W2ColormapGen
             overviewBox.Name = "overviewBox";
             overviewBox.ScrollableTarget = backPanel;
             overviewBox.Size = new Size(273, 107);
-            overviewBox.SizeMode = PictureBoxSizeMode.StretchImage;
+            overviewBox.SizeMode = PictureBoxSizeMode.Zoom;
             overviewBox.TabIndex = 0;
             overviewBox.TabStop = false;
             overviewBox.MouseEnter += overviewBox_MouseEnter;
@@ -236,7 +238,7 @@ namespace W2ColormapGen
             backPanel.Controls.Add(previewBox);
             backPanel.Location = new Point(12, 165);
             backPanel.Name = "backPanel";
-            backPanel.Size = new Size(801, 273);
+            backPanel.Size = new Size(961, 273);
             backPanel.TabIndex = 11;
             backPanel.Scroll += backPanel_Scroll;
             backPanel.MouseDown += backPanel_MouseDown;
@@ -256,19 +258,19 @@ namespace W2ColormapGen
             previewBox.TabStop = false;
             previewBox.Paint += previewBox_Paint;
             // 
-            // groupBox1
+            // layersBox
             // 
-            groupBox1.Controls.Add(mgCountLbl);
-            groupBox1.Controls.Add(bgCountLbl);
-            groupBox1.Controls.Add(fgCountLbl);
-            groupBox1.Controls.Add(showBackgroundBox);
-            groupBox1.Controls.Add(showForegroundBox);
-            groupBox1.Location = new Point(330, 12);
-            groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(168, 147);
-            groupBox1.TabIndex = 12;
-            groupBox1.TabStop = false;
-            groupBox1.Text = "Layers";
+            layersBox.Controls.Add(mgCountLbl);
+            layersBox.Controls.Add(bgCountLbl);
+            layersBox.Controls.Add(fgCountLbl);
+            layersBox.Controls.Add(showBackgroundBox);
+            layersBox.Controls.Add(showForegroundBox);
+            layersBox.Location = new Point(491, 12);
+            layersBox.Name = "layersBox";
+            layersBox.Size = new Size(168, 147);
+            layersBox.TabIndex = 12;
+            layersBox.TabStop = false;
+            layersBox.Text = "Layers";
             // 
             // mgCountLbl
             // 
@@ -335,12 +337,38 @@ namespace W2ColormapGen
             showForegroundBox.MouseEnter += showForegroundBox_MouseEnter;
             showForegroundBox.MouseLeave += showForegroundBox_MouseLeave;
             // 
+            // advancedMapSettingsBox
+            // 
+            advancedMapSettingsBox.Controls.Add(hideCloudsBox);
+            advancedMapSettingsBox.Controls.Add(invisibleTerrainBox);
+            advancedMapSettingsBox.Location = new Point(330, 12);
+            advancedMapSettingsBox.Name = "advancedMapSettingsBox";
+            advancedMapSettingsBox.Size = new Size(157, 147);
+            advancedMapSettingsBox.TabIndex = 17;
+            advancedMapSettingsBox.TabStop = false;
+            advancedMapSettingsBox.Text = "Advanced map settings";
+            // 
+            // hideCloudsBox
+            // 
+            hideCloudsBox.AutoSize = true;
+            hideCloudsBox.Location = new Point(6, 47);
+            hideCloudsBox.Name = "hideCloudsBox";
+            hideCloudsBox.Size = new Size(89, 19);
+            hideCloudsBox.Sound = Managers.FrontendSounds.Impact;
+            hideCloudsBox.TabIndex = 12;
+            hideCloudsBox.Text = "Hide clouds";
+            hideCloudsBox.UseVisualStyleBackColor = true;
+            hideCloudsBox.CheckedChanged += hideCloudsBox_CheckedChanged;
+            hideCloudsBox.MouseEnter += hideCloudsBox_MouseEnter;
+            hideCloudsBox.MouseLeave += hideCloudsBox_MouseLeave;
+            // 
             // PreviewTerrain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(825, 450);
-            Controls.Add(groupBox1);
+            ClientSize = new Size(985, 450);
+            Controls.Add(advancedMapSettingsBox);
+            Controls.Add(layersBox);
             Controls.Add(backPanel);
             Controls.Add(groupBox2);
             Controls.Add(terrainSettingsGroup);
@@ -359,8 +387,10 @@ namespace W2ColormapGen
             ((System.ComponentModel.ISupportInitialize)overviewBox).EndInit();
             backPanel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)previewBox).EndInit();
-            groupBox1.ResumeLayout(false);
-            groupBox1.PerformLayout();
+            layersBox.ResumeLayout(false);
+            layersBox.PerformLayout();
+            advancedMapSettingsBox.ResumeLayout(false);
+            advancedMapSettingsBox.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -381,11 +411,17 @@ namespace W2ColormapGen
         private FrontendCheckBox invisibleTerrainBox;
         private TextBox seedBox;
         private FrontendCheckBox useSeedBox;
-        private GroupBox groupBox1;
+        private GroupBox layersBox;
         private FrontendCheckBox showBackgroundBox;
         private FrontendCheckBox showForegroundBox;
         private Label mgCountLbl;
         private Label bgCountLbl;
         private Label fgCountLbl;
+        private GroupBox advancedMapSettingsBox;
+        private Label label3;
+        private Label label4;
+        private Label label5;
+        private FrontendCheckBox frontendCheckBox1;
+        private FrontendCheckBox hideCloudsBox;
     }
 }

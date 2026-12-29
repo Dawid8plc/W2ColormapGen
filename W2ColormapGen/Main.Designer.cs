@@ -56,6 +56,7 @@ namespace W2ColormapGen
             mapPreview = new PictureBoxWithInterpolationMode();
             discordBtn = new FrontendButton();
             CTerrainBtn = new FrontendButton();
+            W2PlusBtn = new FrontendButton();
             dGroupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)gradientPreview).BeginInit();
             dGroupBox2.SuspendLayout();
@@ -74,7 +75,7 @@ namespace W2ColormapGen
             dGroupBox1.Controls.Add(applyBtn);
             dGroupBox1.Controls.Add(terrainThemeBox);
             dGroupBox1.Controls.Add(gradientPreview);
-            dGroupBox1.Location = new Point(12, 376);
+            dGroupBox1.Location = new Point(12, 391);
             dGroupBox1.Name = "dGroupBox1";
             dGroupBox1.Size = new Size(622, 236);
             dGroupBox1.TabIndex = 2;
@@ -86,7 +87,7 @@ namespace W2ColormapGen
             label6.AutoSize = true;
             label6.Location = new Point(59, 165);
             label6.Name = "label6";
-            label6.Size = new Size(79, 15);
+            label6.Size = new Size(80, 15);
             label6.TabIndex = 6;
             label6.Text = "Terrain theme";
             // 
@@ -136,7 +137,7 @@ namespace W2ColormapGen
             // aboutBtn
             // 
             aboutBtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            aboutBtn.Location = new Point(559, 618);
+            aboutBtn.Location = new Point(559, 633);
             aboutBtn.Name = "aboutBtn";
             aboutBtn.Size = new Size(75, 23);
             aboutBtn.Sound = Managers.FrontendSounds.Click;
@@ -164,7 +165,7 @@ namespace W2ColormapGen
             dGroupBox2.Controls.Add(mapPreview);
             dGroupBox2.Location = new Point(12, 12);
             dGroupBox2.Name = "dGroupBox2";
-            dGroupBox2.Size = new Size(622, 358);
+            dGroupBox2.Size = new Size(622, 373);
             dGroupBox2.TabIndex = 3;
             dGroupBox2.TabStop = false;
             dGroupBox2.Text = "Color Map Generator";
@@ -211,9 +212,9 @@ namespace W2ColormapGen
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(81, 287);
+            label5.Location = new Point(39, 285);
             label5.Name = "label5";
-            label5.Size = new Size(438, 60);
+            label5.Size = new Size(542, 75);
             label5.TabIndex = 8;
             label5.Text = resources.GetString("label5.Text");
             label5.TextAlign = ContentAlignment.MiddleCenter;
@@ -301,14 +302,14 @@ namespace W2ColormapGen
             mapPreview.Location = new Point(144, 22);
             mapPreview.Name = "mapPreview";
             mapPreview.Size = new Size(338, 134);
-            mapPreview.SizeMode = PictureBoxSizeMode.StretchImage;
+            mapPreview.SizeMode = PictureBoxSizeMode.Zoom;
             mapPreview.TabIndex = 0;
             mapPreview.TabStop = false;
             // 
             // discordBtn
             // 
             discordBtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            discordBtn.Location = new Point(478, 618);
+            discordBtn.Location = new Point(478, 633);
             discordBtn.Name = "discordBtn";
             discordBtn.Size = new Size(75, 23);
             discordBtn.Sound = Managers.FrontendSounds.Click;
@@ -320,7 +321,7 @@ namespace W2ColormapGen
             // CTerrainBtn
             // 
             CTerrainBtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            CTerrainBtn.Location = new Point(397, 618);
+            CTerrainBtn.Location = new Point(397, 633);
             CTerrainBtn.Name = "CTerrainBtn";
             CTerrainBtn.Size = new Size(75, 23);
             CTerrainBtn.Sound = Managers.FrontendSounds.Click;
@@ -329,12 +330,25 @@ namespace W2ColormapGen
             CTerrainBtn.UseVisualStyleBackColor = true;
             CTerrainBtn.Click += CTerrainBtn_Click;
             // 
+            // W2PlusBtn
+            // 
+            W2PlusBtn.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            W2PlusBtn.Location = new Point(300, 633);
+            W2PlusBtn.Name = "W2PlusBtn";
+            W2PlusBtn.Size = new Size(91, 23);
+            W2PlusBtn.Sound = Managers.FrontendSounds.Click;
+            W2PlusBtn.TabIndex = 10;
+            W2PlusBtn.Text = "Worms 2 Plus";
+            W2PlusBtn.UseVisualStyleBackColor = true;
+            W2PlusBtn.Click += W2PlusBtn_Click;
+            // 
             // Main
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(642, 648);
+            ClientSize = new Size(642, 663);
+            Controls.Add(W2PlusBtn);
             Controls.Add(CTerrainBtn);
             Controls.Add(discordBtn);
             Controls.Add(aboutBtn);
@@ -382,5 +396,6 @@ namespace W2ColormapGen
         private Label label7;
         private TextBox pathBGBox;
         private FrontendButton browseBGBtn;
+        private FrontendButton W2PlusBtn;
     }
 }

@@ -70,7 +70,7 @@ namespace W2ColormapGen
                         {
                             currentMap.Image.Dispose();
 
-                            if(currentMap.Background != null)
+                            if (currentMap.Background != null)
                                 currentMap.Background.Dispose();
 
                             mapPreview.Image = null;
@@ -103,6 +103,9 @@ namespace W2ColormapGen
 
                         currentMap.PaletteSize = land.Foreground.Palette.Count;
 
+                        if(land.Foreground.Description != null)
+                            currentMap.NoClouds = land.Foreground.Description.Contains("-NoClouds");
+
                         mapPreview.Image = currentMap.Image;
                     }
                     catch (Exception ex)
@@ -128,9 +131,23 @@ namespace W2ColormapGen
 
                         Bitmap bitmap = new Bitmap(path);
 
-                        if (bitmap.Width != 1920 || bitmap.Height != 696)
+                        //if (bitmap.Width != 1920 || bitmap.Height != 696)
+                        //{
+                        //    MessageBox.Show($"Image isn't 1920x696.", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        //    ResetState();
+                        //    return;
+                        //}
+
+                        if (bitmap.Width <= 0 || bitmap.Height <= 0)
                         {
-                            MessageBox.Show($"Image isn't 1920x696.", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show($"Image width and height aren't greater than 0.", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            ResetState();
+                            return;
+                        }
+
+                        if (bitmap.Width % 8 != 0 || bitmap.Height % 8 != 0)
+                        {
+                            MessageBox.Show($"Image width and height aren't multiples of 8.", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             ResetState();
                             return;
                         }
@@ -234,7 +251,7 @@ namespace W2ColormapGen
                 }
 
                 pathBGBox.Text = string.Empty;
-                pathBGBox.Text = "Browse";
+                browseBGBtn.Text = "Browse";
 
                 currentMap.PaletteBGSize = 0;
                 currentMap.PaletteMergedSize = 0;
@@ -405,7 +422,7 @@ namespace W2ColormapGen
             {
                 Directory.CreateDirectory(levelPath);
 
-                ColorMapHelper.CreateLandDat(currentMap.Image, currentMap.Merged == null ? currentMap.Image : currentMap.Merged, finalPath, currentMap.Merged == null ? currentMap.PaletteSize : currentMap.PaletteMergedSize, currentMap.ObjectLocations, currentMap.IndestructibleBorder, $".\\data\\water\\{terrainWaterBox.Text}", currentMap.InvisibleTerrain);
+                ColorMapHelper.CreateLandDat(currentMap.Image, currentMap.Merged == null ? currentMap.Image : currentMap.Merged, finalPath, currentMap.Merged == null ? currentMap.PaletteSize : currentMap.PaletteMergedSize, currentMap.ObjectLocations, currentMap.IndestructibleBorder, $".\\data\\water\\{terrainWaterBox.Text}", currentMap.InvisibleTerrain, currentMap.NoClouds);
 
                 MessageBox.Show($"Map has been saved to \"Levels\\Import\\Custom\\{nameBox.Text}.dat\"\nCan use the CTerrain tool to play on it!", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -493,12 +510,12 @@ namespace W2ColormapGen
                 return;
             }
 
-            if(currentMap.Background != null)
+            if (currentMap.Background != null)
             {
                 currentMap.Background.Dispose();
                 currentMap.Background = null;
 
-                if (currentMap.Merged != null) 
+                if (currentMap.Merged != null)
                 {
                     currentMap.Merged.Dispose();
                     currentMap.Merged = null;
@@ -571,16 +588,37 @@ namespace W2ColormapGen
 
                         Bitmap bitmap = new Bitmap(path);
 
-                        if (bitmap.Width != 1920 || bitmap.Height != 696)
+                        //if (bitmap.Width != 1920 || bitmap.Height != 696)
+                        //{
+                        //    MessageBox.Show($"Image isn't 1920x696.", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        //    ResetBGState();
+                        //    return;
+                        //}
+
+                        if (bitmap.Width <= 0 || bitmap.Height <= 0)
                         {
-                            MessageBox.Show($"Image isn't 1920x696.", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            ResetBGState();
+                            MessageBox.Show($"Image width and height aren't greater than 0.", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            ResetState();
+                            return;
+                        }
+
+                        if (bitmap.Width % 8 != 0 || bitmap.Height % 8 != 0)
+                        {
+                            MessageBox.Show($"Image width and height aren't multiples of 8.", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            ResetState();
                             return;
                         }
 
                         if (bitmap.PixelFormat != System.Drawing.Imaging.PixelFormat.Format8bppIndexed)
                         {
                             MessageBox.Show($"Image format isn't 8 bits per pixel indexed.", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            ResetBGState();
+                            return;
+                        }
+
+                        if (bitmap.Width != currentMap.Image.Width || bitmap.Height != currentMap.Image.Height)
+                        {
+                            MessageBox.Show($"Image dimensions don't match the foreground image.", "W2ColormapGen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                             ResetBGState();
                             return;
                         }
@@ -606,6 +644,14 @@ namespace W2ColormapGen
                         ResetBGState();
                     }
                 }
+            }
+        }
+
+        private void W2PlusBtn_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("The Worms 2 Plus patch is required for some of the features to work properly. Would you like to download it? You can ignore this if you already have it installed.", "W2ColormapGen", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                Process.Start("explorer", "https://github.com/Carlmundo/W2-Plus");
             }
         }
     }

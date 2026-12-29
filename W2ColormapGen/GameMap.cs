@@ -16,6 +16,7 @@ namespace W2ColormapGen
 
         public bool IndestructibleBorder = false;
         public bool InvisibleTerrain = false;
+        public bool NoClouds = false;
 
         public bool useCustomSeed = false;
         public string customSeed = string.Empty;
